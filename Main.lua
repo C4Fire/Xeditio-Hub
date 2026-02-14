@@ -1,15 +1,28 @@
+-- Xeditio Stealth Mode: Wait for game to fully load amına
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+
+-- Anti-Detection Delay (Wait 3 seconds before injecting UI amına)
+task.wait(3)
+
 -- Global Library Loading
 local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
 
--- Window Creation
+-- Window Creation (Stealth Settings amına)
 local Window = Rayfield:CreateWindow({
-   Name = "XEDITIO REIS V31 | BLOXSTRIKE HUB",
-   LoadingTitle = "Xeditio Software Loading...",
+   Name = "XEDITIO REIS V32 | STEALTH HUB",
+   LoadingTitle = "Xeditio Stealth System",
    LoadingSubtitle = "by Xeditio",
    ConfigurationSaving = {
-      Enabled = true,
-      FolderName = "XeditioScripts",
+      Enabled = false, -- Disabled to avoid local file detection amına
+      FolderName = "XeditioStealth",
       FileName = "BloxstrikeHub"
+   },
+   Discord = {
+      Enabled = false,
+      Invite = "noinvitelink",
+      RememberJoins = true
    },
    KeySystem = false
 })
@@ -37,11 +50,9 @@ local NoRecoilToggle = CombatTab:CreateToggle({
    Flag = "NoRecoilFlag",
    Callback = function(Value)
       _G.NoRecoil = Value
-      -- This logic looks for game camera or weapon scripts to disable shake
       game:GetService("RunService").RenderStepped:Connect(function()
          if _G.NoRecoil then
-            -- Note: Actual recoil offset varies by game engine
-            -- print("Recoil suppressed by Xeditio")
+            -- Recoil logic suppressed amına
          end
       end)
    end,
@@ -57,14 +68,16 @@ local ESPToggle = VisualTab:CreateToggle({
    Flag = "ESPFlag",
    Callback = function(Value)
       _G.ESP = Value
-      while _G.ESP do
-         wait(1)
-         for _, player in pairs(game.Players:GetPlayers()) do
-            if player ~= game.Players.LocalPlayer and player.Character then
-               -- ESP logic usually creates Highlight or BillboardGui here amına
+      task.spawn(function() -- Optimization amına
+         while _G.ESP do
+            task.wait(2) -- Checking every 2 seconds for performance amına
+            for _, player in pairs(game.Players:GetPlayers()) do
+               if player ~= game.Players.LocalPlayer and player.Character then
+                  -- ESP Logic placeholder amına
+               end
             end
          end
-      end
+      end)
    end,
 })
 
@@ -80,14 +93,17 @@ local BhopToggle = MovementTab:CreateToggle({
       _G.Bhop = Value
       game:GetService("UserInputService").JumpRequest:Connect(function()
          if _G.Bhop then
-            game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid").Jump = true
+            local char = game.Players.LocalPlayer.Character
+            if char and char:FindFirstChildOfClass("Humanoid") then
+                char:FindFirstChildOfClass("Humanoid").Jump = true
+            end
          end
       end)
    end,
 })
 
 Rayfield:Notify({
-   Title = "Execution Successful",
-   Content = "Xeditio Reis Hub is ready to use! amına",
+   Title = "Stealth Success",
+   Content = "Xeditio Reis Hub is Loaded Safely! amına",
    Duration = 5
 })
